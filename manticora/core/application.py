@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import ClassVar, Generic
+from typing import ClassVar, Generic, cast
 
 import rich_click as click
 
@@ -29,7 +29,7 @@ class BaseApplication(Generic[ApplicationType]):  # noqa: UP046
     def current(cls) -> ApplicationType:
         if cls._instance is None:
             raise RuntimeError("Application not initialized")
-        return cls._instance  # ty:ignore[invalid-return-type]
+        return cast(ApplicationType, cls._instance)
 
     def register(self, component_cls: type[BaseComponent]) -> None:
         component = component_cls(self)
